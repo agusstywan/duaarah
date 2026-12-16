@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dua Arah – Portal Berita &amp; Majalah Digital</title>
+  <style>
+    :root {
+      --primary: #1877F2;
+      --primary-dark: #145dbf;
+      --dark: #181a1f;
+      --dark-soft: #23272f;
+      --text: #22252a;
+      --muted: #666c75;
+      --border: #e5e8ec;
+      --bg: #f5f6f8;
+      --white: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--dark);
+      color: #cfd5df;
+      font-size: 12px;
+      padding: 8px 0;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .social-links a {
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      font-size: 11px;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    /* Brand & Ad Header */
+    .brand-header {
+      background: var(--white);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      color: var(--dark);
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .logo small {
+      display: block;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .ad-banner-top {
+      flex: 1;
+      max-width: 728px;
+      min-height: 80px;
+      background: linear-gradient(135deg, #1f242d, #343b48);
+      color: #fff;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      font-size: 13px;
+    }
+
+    .ad-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+      display: inline-block;
+    }
+
+    /* Main Navigation */
+    .main-nav {
+      background: var(--primary);
+      color: var(--white);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: 13px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a.active {
+      background: var(--primary-dark);
+    }
+
+    .search-btn {
+      background: var(--dark);
+      color: var(--white);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .search-bar-panel {
+      display: none;
+      background: var(--dark-soft);
+      padding: 12px 0;
+    }
+
+    .search-bar-panel.open {
+      display: block;
+    }
+
+    .search-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-form input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 4px;
+      border: 1px solid #424854;
+      background: #14171c;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .search-form button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 0 18px;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Section Headings */
+    .section-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .section-title h2 {
+      font-size: 18px;
+      font-weight: 700;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -10px;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    /* Hero / Latest In Tech */
+    .hero-section {
+      padding: 24px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-main {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 360px;
+      background: var(--dark);
+    }
+
+    .hero-sub-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      min-height: 172px;
+      background: var(--dark);
+    }
+
+    .overlay-content {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 14, 18, 0.92) 10%, rgba(12, 14, 18, 0.15) 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+      color: var(--white);
+    }
+
+    .cat-pill {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 3px;
+      margin-bottom: 6px;
+      width: fit-content;
+    }
+
+    .hero-main h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero-card h3 {
+      font-size: 13px;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .meta {
+      font-size: 11px;
+      color: #c8cfd8;
+    }
+
+    .meta-dark {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Featured Products */
+    .featured-strip {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .mini-card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .mini-card .thumb {
+      height: 115px;
+    }
+
+    .mini-card .body {
+      padding: 10px;
+    }
+
+    .mini-card h4 {
+      font-size: 13px;
+      line-height: 1.35;
+      margin: 4px 0;
+    }
+
+    /* Main Content + Sidebar Layout */
+    .content-layout {
+      display: grid;
+      grid-template-columns: 2.1fr 1fr;
+      gap: 24px;
+      padding-bottom: 28px;
+    }
+
+    .category-block {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 24px;
+    }
+
+    .post-list-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .post-card {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      background: var(--white);
+    }
+
+    .post-card .thumb {
+      height: 165px;
+    }
+
+    .post-card .content {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .post-card h3 {
+      font-size: 15px;
+      line-height: 1.35;
+      margin: 6px 0;
+    }
+
+    .post-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex: 1;
+    }
+
+    .read-more {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Sidebar */
+    .widget {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .latest-item {
+      display: grid;
+      grid-template-columns: 74px 1fr;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: center;
+    }
+
+    .latest-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .latest-item .thumb {
+      height: 54px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .latest-item h4 {
+      font-size: 12.5px;
+      line-height: 1.35;
+      margin-bottom: 3px;
+    }
+
+    .vertical-ad {
+      background: linear-gradient(160deg, #161920, #2b313d);
+      color: var(--white);
+      border-radius: 6px;
+      padding: 24px 18px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .vertical-ad h3 {
+      font-size: 18px;
+      margin: 10px 0 8px;
+    }
+
+    .vertical-ad p {
+      font-size: 12.5px;
+      color: #d3d8e0;
+      margin-bottom: 14px;
+    }
+
+    .ad-cta {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .trending-list {
+      list-style: none;
+      counter-reset: trend;
+    }
+
+    .trending-list li {
+      counter-increment: trend;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      gap: 10px;
+    }
+
+    .trending-list li::before {
+      content: "0" counter(trend);
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .trending-list li:last-child {
+      border-bottom: none;
+    }
+
+    .cat-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cat-tag {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 3px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .cat-tag:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .author-box {
+      text-align: center;
+    }
+
+    .author-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 10px;
+      border: 2px solid var(--primary);
+    }
+
+    .author-box h4 {
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .author-box p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* You May Have Missed */
+    .missed-section {
+      background: var(--white);
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+    }
+
+    .missed-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: #c8cfd8;
+      padding-top: 34px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1.2fr;
+      gap: 24px;
+      padding-bottom: 28px;
+    }
+
+    footer h4 {
+      color: var(--white);
+      font-size: 14px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    footer p,
+    footer li {
+      font-size: 12.5px;
+      margin-bottom: 6px;
+      list-style: none;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .newsletter-form input {
+      padding: 9px 11px;
+      border-radius: 4px;
+      border: 1px solid #373d49;
+      background: #121418;
+      color: #fff;
+      font-size: 13px;
+    }
+
+    .newsletter-form button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px;
+      border-radius: 4px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .footer-bottom {
+      background: #101216;
+      padding: 14px 0;
+      font-size: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-bottom-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-menu {
+      display: flex;
+      gap: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid,
+      .content-layout,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+      .featured-grid,
+      .missed-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-sub-grid,
+      .post-list-grid,
+      .featured-grid,
+      .missed-grid {
+        grid-template-columns: 1fr;
+      }
+      .logo {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div id="live-date">Rabu, 16 Desember 2026</div>
+      <div class="social-links">
+        <span>Follow Us:</span>
+        <a href="#facebook">FB</a>
+        <a href="#twitter">X</a>
+        <a href="#instagram">IG</a>
+        <a href="#youtube">YT</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand & Banner Header -->
+  <header class="brand-header">
+    <div class="container brand-header-inner">
+      <a href="#" class="logo">
+        DUA <span>ARAH</span>
+        <small>Portal Berita &amp; Majalah Digital</small>
+      </a>
+      <div class="ad-banner-top">
+        <div>
+          <span class="ad-badge">Advertisement</span>
+          <div><strong>Dua Arah Media Partner</strong> — Ruang promosi strategis untuk brand, teknologi, dan komunitas digital.</div>
+        </div>
+        <a href="#newsletter" class="ad-cta">Pelajari</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-nav" aria-label="Navigasi Utama">
+    <div class="container nav-inner">
+      <ul class="nav-list">
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#blog">Blog</a></li>
+        <li><a href="#gadgets">Gadgets</a></li>
+        <li><a href="#tech">Tech</a></li>
+        <li><a href="#camera-tech">Camera</a></li>
+        <li><a href="#auto-tech">Automobile</a></li>
+        <li><a href="#gadgets">Headphones</a></li>
+        <li><a href="#tech">Technology</a></li>
+        <li><a href="#gadgets">Gaming</a></li>
+        <li><a href="#gadgets">Watches</a></li>
+        <li><a href="#footer-contact">Contact</a></li>
+      </ul>
+      <button type="button" class="search-btn" id="toggleSearch">Search</button>
+    </div>
+    <div class="search-bar-panel" id="searchPanel">
+      <div class="container">
+        <form class="search-form" id="searchForm">
+          <input type="text" id="searchInput" placeholder="Cari artikel teknologi, kamera, otomotif..." />
+          <button type="submit">Cari</button>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / Latest In Tech -->
+  <section class="hero-section" id="tech">
+    <div class="container">
+      <div class="section-title">
+        <h2>Latest In Tech</h2>
+      </div>
+      <div class="hero-grid">
+        <article class="hero-main">
+          <img src="https://picsum.photos/seed/vrheadset/800/500" alt="Tech technology headset" />
+          <div class="overlay-content">
+            <span class="cat-pill">Tech</span>
+            <h1><a href="#">Don't Be Fooled By New Oculus VR Kills IRL If Your Game Character Dies</a></h1>
+            <div class="meta">Redaksi Dua Arah &bull; Feb 5, 2026 &bull; 0 Comments</div>
+          </div>
+        </article>
+
+        <div class="hero-sub-grid">
+          <article class="hero-card">
+            <img src="https://picsum.photos/seed/oculus/500/350" alt="Oculus quest" />
+            <div class="overlay-content">
+              <span class="cat-pill">Gaming</span>
+              <h3><a href="#">How Important is New Oculus VR Kills IRL If Your Game Character Dies. 11 Expert Quotes</a></h3>
+              <div class="meta">Feb 5, 2026</div>
+            </div>
+          </article>
+
+          <article class="hero-card">
+            <img src="https://picsum.photos/seed/sunglasses/500/350" alt="Travel sunglasses" />
+            <div class="overlay-content">
+              <span class="cat-pill">Travel</span>
+              <h3><a href="#">The 3 Really Obvious Ways To Travel Europe Better That You Ever Did</a></h3>
+              <div class="meta">Feb 5, 2026</div>
+            </div>
+          </article>
+
+          <article class="hero-card">
+            <img src="https://picsum.photos/seed/polarized/500/350" alt="Polarized glass" />
+            <div class="overlay-content">
+              <span class="cat-pill">Gadgets</span>
+              <h3><a href="#">10 Valuable Lessons About Travel Sunglasses That You'll Never Forget</a></h3>
+              <div class="meta">Feb 5, 2026</div>
+            </div>
+          </article>
+
+          <article class="hero-card">
+            <img src="https://picsum.photos/seed/motorcycle/500/350" alt="Land vehicle motorcycle" />
+            <div class="overlay-content">
+              <span class="cat-pill">Automobile</span>
+              <h3><a href="#">20 Reasons Why You Should Ignore Bike Wheel Vehicle Sports</a></h3>
+              <div class="meta">Feb 5, 2026</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <div class="container" id="gadgets">
+    <section class="featured-strip">
+      <div class="section-title">
+        <h2>Featured Products</h2>
+      </div>
+      <div class="featured-grid">
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/rtxpc/400/240" alt="Gaming PC" /></div>
+          <div class="body">
+            <span class="cat-pill">Tech</span>
+            <h4><a href="#">Best This RTX 3060 Gaming PC is An Absolute Steal at $650</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/smartphone/400/240" alt="Smartphone" /></div>
+          <div class="body">
+            <span class="cat-pill">Tech</span>
+            <h4><a href="#">The Ultimate Guide To Why Are iPhones More Expensive Than Android Phones?</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/roomlights/400/240" alt="Interior lights" /></div>
+          <div class="body">
+            <span class="cat-pill">Interior Décor</span>
+            <h4><a href="#">The Best Rooms Have Something To Say About The People Who Live In Them</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/network/400/240" alt="Mobile networking" /></div>
+          <div class="body">
+            <span class="cat-pill">Tech</span>
+            <h4><a href="#">The Lazy Girls Guide To Why Are iPhones More Expensive Than Android Phones?</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- Main Content + Sidebar -->
+  <div class="container" id="blog">
+    <div class="content-layout">
+      <main>
+        <!-- Camera & Tech -->
+        <section class="category-block" id="camera-tech">
+          <div class="section-title">
+            <h2>Camera &amp; Tech</h2>
+          </div>
+          <div class="post-list-grid">
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/dslr/500/320" alt="DSLR Camera" /></div>
+              <div class="content">
+                <span class="cat-pill">Camera &bull; Gadgets</span>
+                <h3><a href="#">The Ultimate Guide to Simple Tips and Tricks to Take Care of Your Expensive DSLR Camera</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/wildcam/500/320" alt="Wildlife Camera" /></div>
+              <div class="content">
+                <span class="cat-pill">Camera &bull; Gadgets</span>
+                <h3><a href="#">3 Things Everyone Knows About Wildlife Camera That You Don't</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/travelcam/500/320" alt="Travel Camera" /></div>
+              <div class="content">
+                <span class="cat-pill">Camera &bull; Travel</span>
+                <h3><a href="#">10 Fundamentals About Travel Camera You Didn't Learn in School</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/lens/500/320" alt="Camera Lens" /></div>
+              <div class="content">
+                <span class="cat-pill">Camera &bull; Gadgets</span>
+                <h3><a href="#">A Review of the Venus Optics Argus 18mm f/0.95 MFT APO Lens</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Automobile & Technology -->
+        <section class="category-block" id="auto-tech">
+          <div class="section-title">
+            <h2>Automobile &amp; Technology</h2>
+          </div>
+          <div class="post-list-grid">
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/jaguar/500/320" alt="Jaguar car" /></div>
+              <div class="content">
+                <span class="cat-pill">Automobile</span>
+                <h3><a href="#">Miley Cyrus and Jaguar Car: 11 Surprising Things They Have in Common</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/mercedes/500/320" alt="Mercedes car" /></div>
+              <div class="content">
+                <span class="cat-pill">Automobile &bull; Tech</span>
+                <h3><a href="#">15 Creative Ways to Write About Mercedes White Car Wheel Vehicle Sports</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/parisauto/500/320" alt="Automobile Paris" /></div>
+              <div class="content">
+                <span class="cat-pill">Automobile &bull; Tech</span>
+                <h3><a href="#">Being A Star In Your Industry Is A Matter Of Land Vehicle Cars</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+
+            <article class="post-card">
+              <div class="thumb"><img src="https://picsum.photos/seed/driving/500/320" alt="Driving style" /></div>
+              <div class="content">
+                <span class="cat-pill">Automobile &bull; Travel</span>
+                <h3><a href="#">My Driving Style and Car Handling Are Reflections of How I Feel Inside</a></h3>
+                <p>Good web design has visual weight, is optimized for various devices, and has content prioritized for the medium.</p>
+                <a href="#" class="read-more">Read More &rarr;</a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <!-- Sidebar -->
+      <aside>
+        <!-- Latest News -->
+        <div class="widget">
+          <div class="section-title">
+            <h2>Latest News</h2>
+          </div>
+          <div class="latest-item">
+            <div class="thumb"><img src="https://picsum.photos/seed/hp1/160/120" alt="Headphones" /></div>
+            <div>
+              <h4><a href="#">Understanding Headphone Specifications: What You Need to Know</a></h4>
+              <div class="meta-dark">Feb 4, 2026</div>
+            </div>
+          </div>
+          <div class="latest-item">
+            <div class="thumb"><img src="https://picsum.photos/seed/iphone13/160/120" alt="iPhone 13" /></div>
+            <div>
+              <h4><a href="#">The Pros of Buying a Used/Refurbished iPhone 13 And Time Management</a></h4>
+              <div class="meta-dark">Feb 5, 2026</div>
+            </div>
+          </div>
+          <div class="latest-item">
+            <div class="thumb"><img src="https://picsum.photos/seed/minihp/160/120" alt="Mini headphones" /></div>
+            <div>
+              <h4><a href="#">Sick And Tired Of Doing Mini Headphones The Old Way? Read This</a></h4>
+              <div class="meta-dark">Feb 2, 2026</div>
+            </div>
+          </div>
+          <div class="latest-item">
+            <div class="thumb"><img src="https://picsum.photos/seed/djhp/160/120" alt="DJ headphones" /></div>
+            <div>
+              <h4><a href="#">Happiness Is Not A State To Arrive At, But A Manner Of Travelling</a></h4>
+              <div class="meta-dark">Feb 5, 2026</div>
+            </div>
+          </div>
+          <div class="latest-item">
+            <div class="thumb"><img src="https://picsum.photos/seed/drone1/160/120" alt="Drone photography" /></div>
+            <div>
+              <h4><a href="#">What Makes Take Your Photography To The Next Level With This Drone</a></h4>
+              <div class="meta-dark">Feb 5, 2026</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vertical Banner -->
+        <div class="vertical-ad">
+          <span class="ad-badge">Sponsored Banner</span>
+          <h3>700&times;900 Promo Slot</h3>
+          <p>Area iklan vertikal di sidebar Dua Arah untuk kampanye produk, afiliasi, atau buletin utama.</p>
+          <a href="#newsletter" class="ad-cta">Pasang Iklan</a>
+        </div>
+
+        <!-- Trending Stories -->
+        <div class="widget">
+          <div class="section-title">
+            <h2>Trending Stories</h2>
+          </div>
+          <ol class="trending-list">
+            <li><a href="#">Understanding Headphone Specifications: What You Need to Know</a></li>
+            <li><a href="#">The Pros of Buying a Used/Refurbished iPhone 13 And The Art Of Time Management</a></li>
+            <li><a href="#">Sick And Tired Of Doing Mini Headphones The Old Way? Read This</a></li>
+            <li><a href="#">Happiness Is Not A State To Arrive At, But A Manner Of Travelling</a></li>
+            <li><a href="#">What Makes Take Your Photography To The Next Level With This Drone That Different</a></li>
+          </ol>
+        </div>
+
+        <!-- Categories -->
+        <div class="widget">
+          <div class="section-title">
+            <h2>Categories</h2>
+          </div>
+          <div class="cat-cloud">
+            <a href="#" class="cat-tag">Ai Tools</a>
+            <a href="#" class="cat-tag">Automobile</a>
+            <a href="#" class="cat-tag">Beauty</a>
+            <a href="#" class="cat-tag">Beer</a>
+            <a href="#" class="cat-tag">Bike</a>
+            <a href="#" class="cat-tag">Camera</a>
+            <a href="#" class="cat-tag">Drone</a>
+            <a href="#" class="cat-tag">Gadgets</a>
+            <a href="#" class="cat-tag">Gaming</a>
+            <a href="#" class="cat-tag">Headphones</a>
+            <a href="#" class="cat-tag">iMac</a>
+            <a href="#" class="cat-tag">Interior Décor</a>
+            <a href="#" class="cat-tag">iPhone</a>
+            <a href="#" class="cat-tag">Jewellery</a>
+            <a href="#" class="cat-tag">Oculus</a>
+            <a href="#" class="cat-tag">Photography</a>
+            <a href="#" class="cat-tag">Shamping</a>
+            <a href="#" class="cat-tag">Sun Glasses</a>
+            <a href="#" class="cat-tag">Tech</a>
+            <a href="#" class="cat-tag">Technology</a>
+            <a href="#" class="cat-tag">Travel</a>
+            <a href="#" class="cat-tag">Watches</a>
+          </div>
+        </div>
+
+        <!-- About Author -->
+        <div class="widget author-box">
+          <div class="section-title">
+            <h2>About Author</h2>
+          </div>
+          <div class="author-avatar">
+            <img src="https://picsum.photos/seed/mariashriver/200/200" alt="Maria Shriver" />
+          </div>
+          <h4>Maria Shriver</h4>
+          <p>Hi guys, I'm Maria a full-time Blogger &amp; Writer at Dua Arah covering gadgets, tech reviews, travel, and lifestyle.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- You May Have Missed -->
+  <section class="missed-section">
+    <div class="container">
+      <div class="section-title">
+        <h2>You May Have Missed</h2>
+      </div>
+      <div class="missed-grid">
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/fashion1/400/240" alt="Fashion girl" /></div>
+          <div class="body">
+            <span class="cat-pill">Beauty &bull; Travel</span>
+            <h4><a href="#">The Biggest Adventure You Can Take Is To Live The Life Of Your Dreams</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/aitools/400/240" alt="AI Cartoon Laptop" /></div>
+          <div class="body">
+            <span class="cat-pill">Ai Tools &bull; Tech</span>
+            <h4><a href="#">15 People You Oughta Know in the AI Cartoon Laptop Toys Industry</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 3, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/moto2/400/240" alt="Motorcycle" /></div>
+          <div class="body">
+            <span class="cat-pill">Automobile &bull; Bike</span>
+            <h4><a href="#">20 Reasons Why You Should Ignore Bike Wheel Vehicle Sports</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+
+        <article class="mini-card">
+          <div class="thumb"><img src="https://picsum.photos/seed/beer1/400/240" alt="Spanish beer" /></div>
+          <div class="body">
+            <span class="cat-pill">Beer &bull; Shamping</span>
+            <h4><a href="#">What Ancient Greeks Knew About Spanish Beer That You Still Don't</a></h4>
+            <div class="meta-dark">Redaksi Dua Arah &bull; Feb 5, 2026</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer-contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Dua Arah</h4>
+          <p>Portal berita, ulasan gadget, kamera, dan otomotif dengan tata letak majalah modern.</p>
+          <p>4001 Anderson Road, Phoenix AZ</p>
+          <p>redaksi@duaarah.id</p>
+          <p>+(15) 718-999-3939</p>
+        </div>
+
+        <div>
+          <h4>Latest News</h4>
+          <ul>
+            <li><a href="#">Understanding Headphone Specifications</a></li>
+            <li><a href="#">Sick And Tired Of Doing Mini Headphones</a></li>
+            <li><a href="#">Happiness Is Not A State To Arrive At</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Categories</h4>
+          <ul>
+            <li><a href="#">Ai Tools</a></li>
+            <li><a href="#">Automobile</a></li>
+            <li><a href="#">Camera</a></li>
+            <li><a href="#">Gadgets &amp; Gaming</a></li>
+            <li><a href="#">Tech &amp; Travel</a></li>
+          </ul>
+        </div>
+
+        <div id="newsletter">
+          <h4>Sign Up For Our Newsletter</h4>
+          <p>Subscribe to our newsletter to get our newest articles instantly!</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Masukkan alamat email..." required />
+            <button type="submit">Subscribe</button>
+          </form>
+          <p id="newsletterStatus" style="margin-top:6px;color:#8be98b;"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <div>Copyright &copy; 2026 | Dua Arah Media Portal</div>
+        <div class="footer-menu">
+          <a href="#">Home</a>
+          <a href="#blog">About</a>
+          <a href="#blog">Blog</a>
+          <a href="#footer-contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const toggleSearch = document.getElementById("toggleSearch");
+    const searchPanel = document.getElementById("searchPanel");
+    const searchForm = document.getElementById("searchForm");
+    const searchInput = document.getElementById("searchInput");
+
+    toggleSearch.addEventListener("click", () => {
+      searchPanel.classList.toggle("open");
+      if (searchPanel.classList.contains("open")) {
+        searchInput.focus();
+      }
+    });
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = searchInput.value.trim();
+      const cards = document.querySelectorAll("article");
+      cards.forEach((card) => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = !q || text.includes(q.toLowerCase()) ? "" : "none";
+      });
+    });
+
+    const newsletterForm = document.getElementById("newsletterForm");
+    const newsletterStatus = document.getElementById("newsletterStatus");
+
+    newsletterForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("newsletterEmail").value.trim();
+      if (email) {
+        newsletterStatus.textContent = "Terima kasih, " + email + " telah terdaftar.";
+        newsletterForm.reset();
+      }
+    });
+  </script>
+</body>
+</html>
